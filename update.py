@@ -56,23 +56,40 @@ def export(name, rows_key, id_key):
     return result, done, total
 
 
+def update_progress(stats):
+    """Оновлює таблицю прогресу в README між позначками progress."""
+    stats = [*stats, ("**Разом**", sum(s[1] for s in stats), sum(s[2] for s in stats))]
+    rows = ["| Частина | Прогрес | Рядків |", "|---|---|---|"]
+    for title, done, total in stats:
+        filled = round(done / total * 20)
+        rows.append(f"| {title} | `{'█' * filled}{'░' * (20 - filled)}` {done / total:.1%} | {done} / {total} |")
+    readme = BASE / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    block = "<!-- progress -->\n" + "\n".join(rows) + "\n<!-- /progress -->"
+    new = re.sub(r"<!-- progress -->.*?<!-- /progress -->", lambda _: block, text, flags=re.S)
+    readme.write_text(new, encoding="utf-8", newline="\n")
+
+
 def git(*args):
     return subprocess.run(["git", *args], cwd=BASE).returncode
 
 
 def main():
-    files = {}
+    files, stats = {}, []
     for name, rows_key, id_key, title in (
         ("strings.json", "entries", "m_Id", "Інтерфейс"),
         ("lang_strings.json", "lines", "key", "Діалоги"),
     ):
         files[name], done, total = export(name, rows_key, id_key)
+        stats.append((title, done, total))
         print(f"{title}: {done} з {total} рядків")
 
     OUT.mkdir(exist_ok=True)
     for name, data in files.items():
         text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
         (OUT / name).write_text(text, encoding="utf-8", newline="\n")
+
+    update_progress(stats)
 
     if "--no-git" in sys.argv:
         return
