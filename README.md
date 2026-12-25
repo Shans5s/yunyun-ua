@@ -29,21 +29,23 @@
 
 Потрібна власна копія гри у Steam.
 
-1. Встановіть [Python](https://www.python.org/downloads/) 3.10 або новіший, якщо його ще немає.
-2. Натисніть **Code → Download ZIP** на цій сторінці та розпакуйте архів.
-3. Закрийте гру та запустіть **`install.bat`**. Він сам встановить потрібні бібліотеки та запустить патчер.
+1. Завантажте **[yunyun-ua.zip](https://github.com/shans5s/yunyun-ua/releases/latest/download/yunyun-ua.zip)** і повністю розпакуйте архів.
+2. Закрийте гру та відкрийте Steam.
+3. Запустіть **`install.bat`**.
 4. Запустіть гру та виберіть **англійську мову**: український текст стоїть на її місці.
+
+Python встановлювати не потрібно.
 
 > [!IMPORTANT]
 > Під час роботи патчер сам відкриє гру, покаже порожній екран і закриє її. Так і має бути, не чіпайте це вікно.
 
 <details>
-<summary><b>Встановлення без Python</b></summary>
+<summary><b>Встановлення з вихідного коду (через Python)</b></summary>
 <br>
 
-1. Завантажте готову програму патчера зі [сторінки автора](https://github.com/Radish-sys/yunyun-syndrome-patch/releases) і розпакуйте в окрему папку.
-2. Видаліть звідти папки `Patches` та `ImagePatches`, якщо вони є: це інший, англійський переклад.
-3. Скопіюйте туди папку `Patches` із цього репозиторію та запустіть програму.
+1. Встановіть [Python](https://www.python.org/downloads/) 3.10 або новіший.
+2. Натисніть **Code → Download ZIP** на цій сторінці та розпакуйте архів.
+3. Запустіть `install.bat`: він сам встановить потрібні бібліотеки.
 
 </details>
 
@@ -86,7 +88,7 @@ Steam → Властивості гри → Встановлені файли �
 
 Переклад встановлює **[yunyun-syndrome-patch](https://github.com/Radish-sys/yunyun-syndrome-patch)**, автор **[Radish-sys](https://github.com/Radish-sys)**. Без цього інструмента українізатора не було б, дякуємо!
 
-Файл `yunyun_patcher.py` додано без змін, за ліцензією MIT: © 2026 Radish, [текст ліцензії](LICENSE-yunyun_patcher.txt).
+Файл `yunyun_patcher.py` додано без змін, а `yunyun_patcher.exe` зібрано з нього автоматично, за ліцензією MIT: © 2026 Radish, [текст ліцензії](LICENSE-yunyun_patcher.txt).
 
 ## Подяки
 

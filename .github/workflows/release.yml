@@ -1,0 +1,70 @@
+# Після кожного оновлення перекладу збирає yunyun-ua.zip (з .exe, без Python)
+# і викладає його в Releases.
+name: Збірка українізатора
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "Patches/**"
+      - "install.bat"
+      - "yunyun_patcher.py"
+      - ".github/workflows/release.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Встановити бібліотеки
+        run: python -m pip install "UnityPy==1.25.4" pillow psutil "pyinstaller>=6,<7"
+
+      - name: Зібрати exe
+        run: >
+          pyinstaller --onefile --console --noupx --name yunyun_patcher
+          --collect-data UnityPy
+          --exclude-module fmod_toolkit --exclude-module pyfmodex
+          --exclude-module UnityPy.export.AudioClipConverter
+          --exclude-module astc_encoder --exclude-module archspec
+          yunyun_patcher.py
+
+      - name: Перевірити, що exe запускається
+        run: ./dist/yunyun_patcher.exe --help
+
+      - name: Зібрати архів
+        run: |
+          mkdir yunyun-ua
+          cp dist/yunyun_patcher.exe install.bat LICENSE-yunyun_patcher.txt yunyun-ua/
+          cp -r Patches yunyun-ua/
+          7z a yunyun-ua.zip yunyun-ua
+
+      - name: Викласти в Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag -f latest
+          git push -f origin latest
+          title="Українізатор, $(date -u +%d.%m.%Y)"
+          notes="Завантажте yunyun-ua.zip, розпакуйте та запустіть install.bat. Python не потрібен."
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest yunyun-ua.zip --clobber
+            gh release edit latest --title "$title" --notes "$notes"
+          else
+            gh release create latest yunyun-ua.zip --title "$title" --notes "$notes"
+          fi
