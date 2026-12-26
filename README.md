@@ -6,6 +6,7 @@
 
 [![Мій сайт](https://img.shields.io/badge/Мій_сайт-shans5s-4a1a96?style=for-the-badge)](https://shans5s.vercel.app/)
 [![Гра у Steam](https://img.shields.io/badge/Гра-Steam-2f5fa8?style=for-the-badge&logo=steam&logoColor=white)](https://store.steampowered.com/app/2914150/)
+[![Підтримати автора](https://img.shields.io/badge/Підтримати-автора-ffdd00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/Shans5s)
 ![Статус](https://img.shields.io/badge/Статус-у_роботі-d6459f?style=for-the-badge)
 
 [Встановлення](#встановлення) · [Прогрес](#прогрес) · [Допомогти](#як-допомогти) · [Автор](#автор)
